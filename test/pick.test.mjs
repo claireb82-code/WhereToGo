@@ -124,3 +124,12 @@ test('the longer-range model is used, and labelled, when the detailed one does n
   assert.equal(r.model, 'ECMWF IFS');
   assert.equal(run(JAN, {}).early_hint, false);
 });
+
+test('an ideal powder Saturday in Klosters beats two sunny days in Minusio, even with a grey Sunday (Claire, 26-27 Dec 2026)', () => {
+  const SAT = '2026-12-26';
+  const mountain = (d, h) => (d === '2026-12-25' ? { ...cold, snow: h < 20 ? 0.9 : 0, precip: h < 20 ? 1.3 : 0, sun: 0 }
+    : d === SAT ? { ...cold, temp: 2.9, sun: 0.99, gust: 29 } : { ...cold, sun: 0, midCloud: 70, gust: 23 });
+  const r = run(SAT, { all: GREY, parsenn: mountain, madrisa: mountain, minusio: (d) => ({ temp: 11, sun: d === SAT ? 0.85 : 0.65 }) });
+  assert.ok(place(r, 'klosters').days[1].score < 50 && place(r, 'minusio').score > 90);
+  assert.equal(r.pick.id, 'klosters');
+});

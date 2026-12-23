@@ -53,6 +53,7 @@ function draw(r, problem) {
     picked && el('div', 'plan', ...picked.days.map((d) => el('div', '', el('span', 'quiet', d.day), el('b', '', d.ruled_out || picked.ruled_out ? 'Nothing outdoors' : cap(d.activity)), el('span', 'quiet', weather(d))))),
     slf,
     el('h2', '', 'The three bases'),
+    r.drive_note && el('p', 'quiet drive', r.drive_note),
     ...r.places.map(place),
     el('div', 'foot quiet',
       el('p', '', `Forecast fetched ${stamp(r.fetched_at)}. ${r.model}${r.model_run ? `, run of ${stamp(r.model_run)}` : ''}.`),

@@ -10,7 +10,7 @@ Phase 1 of 3 (three bases). Still to come: 2, a dog-friendly campsite when no ba
 - **Day score (0-100):** the place's best activity that day, in daylight hours. Snowboarding and touring use KlostersSnow's ride-day score (version 6). Everything else adds up sun, dryness, temperature and wind: sun first from November to March, dry first from April to October.
 - **Ruled out:** a high above 32°C (that day only); rain for most of both days; and on the mountain, gusts above 50 km/h in three or more hours, rain, or flat light all day. Parsenn and Madrisa are judged apart, and one good one is enough.
 - **Weekend score:** Klosters and Minusio 85% better day and 15% worse day, Rümlang the average.
-- **The pick:** Rümlang, unless Minusio beats it by 10 points or Klosters by 5. All below 50 means no base looks good.
+- **The pick:** Rümlang, unless Minusio beats it by 10 points or Klosters by 5. When a place scores higher but loses on this, the page says so. All below 50 means no base looks good.
 - **Missing data:** a place without a complete forecast is not scored, and the page says so.
 
 Every number is in `lib/config.mjs`; those marked ASSUMED are not confirmed yet.

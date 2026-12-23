@@ -132,4 +132,9 @@ test('an ideal powder Saturday in Klosters beats two sunny days in Minusio, even
   const r = run(SAT, { all: GREY, parsenn: mountain, madrisa: mountain, minusio: (d) => ({ temp: 11, sun: d === SAT ? 0.85 : 0.65 }) });
   assert.ok(place(r, 'klosters').days[1].score < 50 && place(r, 'minusio').score > 90);
   assert.equal(r.pick.id, 'klosters');
+  assert.match(r.drive_note, /^Minusio scores higher, but not by enough for the longer drive, which counts as 10 points for Minusio and 5 points for Klosters\.$/);
+});
+
+test('no drive note when the pick has the highest score', () => {
+  assert.equal(run(JAN, { all: GREY, parsenn: cold, madrisa: cold, minusio: { ...SUNNY, temp: 9 } }).drive_note, null);
 });

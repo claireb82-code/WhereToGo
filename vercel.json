@@ -1,5 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "public",
-  "functions": { "api/pick.js": { "maxDuration": 60 } }
+  "functions": {
+    "api/pick.js": { "maxDuration": 60 },
+    "api/notify.js": { "maxDuration": 120 }
+  },
+  "schedules": {
+    "pick": { "schedule": "2 18 * * 3", "timezone": "Europe/Zurich", "path": "/api/notify", "requestMethod": "GET" },
+    "pick-again": { "schedule": "2 19 * * 3", "timezone": "Europe/Zurich", "path": "/api/notify", "requestMethod": "GET" },
+    "ask": { "schedule": "2 18 * * 0", "timezone": "Europe/Zurich", "path": "/api/notify", "requestMethod": "GET" }
+  }
 }

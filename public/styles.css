@@ -49,3 +49,17 @@ h1.long { font-size: 34px; line-height: 40px; }
 .foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
 .foot p + p { margin-top: 8px; }
 button { min-height: 44px; margin-top: 16px; padding: 0 20px; border: 0; border-radius: 22px; background: var(--fg); color: var(--bg); font: inherit; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: 0.55; cursor: default; }
+button.plain { background: transparent; color: var(--fg); border: 1px solid var(--sec); }
+button.link { background: none; color: var(--sec); padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+
+.ask { margin: 0 0 24px; padding: 16px; }
+.ask h2 { margin: 0; }
+.choices { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.say:not(:empty) { margin-top: 8px; }
+#owner { margin-top: 16px; }
+summary { min-height: 44px; padding: 10px 0; font-weight: 600; cursor: pointer; }
+form { display: grid; gap: 4px; margin-top: 12px; }
+form button { justify-self: start; margin-top: 12px; }
+label { font-size: 14px; font-weight: 600; }
+input { min-height: 44px; padding: 0 12px; border: 1px solid var(--sec); border-radius: 12px; background: var(--card); color: var(--fg); font: inherit; }

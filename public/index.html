@@ -6,11 +6,19 @@
 <title>Weekend Picker</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 27 12 8l6 11 4-6 8 14z' fill='%23356b57'/></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Weekend">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main id="app" aria-live="polite"><p class="quiet">Checking the forecast…</p></main>
+<main>
+<div id="ask"></div>
+<div id="app" aria-live="polite"><p class="quiet">Checking the forecast…</p></div>
+<div id="owner"></div>
+</main>
 <noscript><p>This page needs JavaScript.</p></noscript>
 <script type="module" src="app.mjs"></script>
+<script type="module" src="owner.mjs"></script>
 </body>
 </html>

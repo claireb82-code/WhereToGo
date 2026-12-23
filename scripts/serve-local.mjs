@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { GET } from '../api/pick.js';
 import { weekendAnswer } from '../lib/camp.mjs';
 import { CAMPSITES } from '../lib/campsites.mjs';
+import { ownerAction } from '../lib/owner.mjs';
 import { addDays } from '../lib/time.mjs';
 import { campsiteHours, forecast, GREY, SUNNY, wednesday, WET } from '../test/helpers.mjs';
 
@@ -22,7 +23,12 @@ const samples = {
   gap: [JAN, { minusio: { sun: null } }],
   early: [JAN, { all: SUNNY }, { model: 'early' }],
 };
-const types = { html: 'text/html', css: 'text/css', mjs: 'text/javascript' };
+const types = { html: 'text/html', css: 'text/css', mjs: 'text/javascript', js: 'text/javascript', png: 'image/png', webmanifest: 'application/manifest+json' };
+
+// Made up as well: code "sample-owner-code", a store in memory, nothing is really sent. It is Sunday evening, after a pick for Klosters.
+const kept = { picks: { [JAN]: { pick: { id: 'klosters', name: 'Klosters' } } } }, of = (n) => (kept[n] ??= {});
+const memory = { get: async (n, f) => of(n)[f] ?? null, set: async (n, f, v) => { of(n)[f] = v; }, add: async (n, f, v) => (f in of(n) ? false : (of(n)[f] = v, true)), remove: async (n, f) => { delete of(n)[f]; }, all: async (n) => ({ ...of(n) }) };
+const owner = (body) => ownerAction(body, { env: { OWNER_CODE: 'sample-owner-code' }, store: memory, now: Date.parse(`${addDays(JAN, 1)}T18:30+01:00`), send: async (_s, m) => { console.log('would send', m); return 'sent'; } });
 
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -35,8 +41,14 @@ createServer(async (req, res) => {
     res.writeHead(r.status, { 'Content-Type': 'application/json' }).end(await r.text());
     return;
   }
+  if (SAMPLE && url.pathname === '/api/owner') {
+    let t = ''; for await (const c of req) t += c;
+    const [status, body] = await owner(JSON.parse(t));
+    res.writeHead(status, { 'Content-Type': 'application/json' }).end(JSON.stringify(body));
+    return;
+  }
   const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
-  if (!/^[a-z-]+\.(html|css|mjs)$/.test(file)) { res.writeHead(404).end(); return; }
+  if (!/^[a-z0-9-]+\.(html|css|m?js|png|webmanifest)$/.test(file)) { res.writeHead(404).end(); return; }
   try { res.writeHead(200, { 'Content-Type': types[file.split('.').pop()] }).end(await readFile(new URL(`../public/${file}`, import.meta.url))); }
   catch { res.writeHead(404).end(); }
 }).listen(PORT, () => console.log(`http://localhost:${PORT}${SAMPLE ? ' (made-up weather)' : ''}`));

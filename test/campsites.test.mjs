@@ -4,7 +4,7 @@ import { CAMPSITES, confirmed } from '../lib/campsites.mjs';
 import { CAMPSITE } from '../lib/config.mjs';
 
 const DAY = /^20\d\d-\d\d-\d\d$/;
-const site = { drive_min: 60, dogs: 'yes', open: 'all-year' };
+const site = { drive_min: 60, dogs: 'yes', open: 'all-year', checked: '2026-12-23' };
 const weekend = ['2026-12-26', '2026-12-27'];
 
 test('every campsite has complete, believable fields', () => {
@@ -27,6 +27,10 @@ test('unknown dog rules or opening dates are never treated as a yes', () => {
   assert.equal(confirmed({ ...site, dogs: 'unknown' }, weekend).ok, false);
   assert.equal(confirmed({ ...site, open: 'unknown' }, weekend).ok, false);
   assert.equal(confirmed({ ...site, drive_min: CAMPSITE.maxDriveMinutes + 1 }, weekend).ok, false);
+});
+
+test('an old check no longer counts', () => {
+  assert.equal(confirmed({ ...site, checked: '2025-12-01' }, weekend).why, 'checked too long ago');
 });
 
 test('both days must fall in the confirmed season', () => {

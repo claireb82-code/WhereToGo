@@ -1,0 +1,14 @@
+{
+  "name": "weekend-picker",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Where to spend the weekend: Klosters, Rümlang or Minusio.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "serve": "node scripts/serve-local.mjs",
+    "serve:sample": "node scripts/serve-local.mjs --sample"
+  },
+  "engines": { "node": ">=22" }
+}

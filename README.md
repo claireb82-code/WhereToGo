@@ -2,7 +2,7 @@
 
 Says where to spend the coming weekend, **Klosters, Rümlang or Minusio**, with a one-sentence reason. Made for a phone.
 
-Phase 1 of 3 (three bases). Still to come: 2, a dog-friendly campsite when no base looks good; 3, a Wednesday notification and a "was this right?" button.
+Phase 1 of 3 (three bases). In progress: 2, a dog-friendly campsite when no base looks good (the list, `lib/campsites.mjs`, is there but not used yet). Still to come: 3, a Wednesday notification and a "was this right?" button.
 
 ## How it decides
 - **Weather:** Open-Meteo, one request for five points: Klosters village, Parsenn, Madrisa, Minusio, Rümlang. MeteoSwiss ICON-CH2 when it covers the whole weekend (usually from late Tuesday), otherwise ECMWF IFS, labelled "early hint". One model is used for all places.

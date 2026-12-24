@@ -25,6 +25,7 @@ Every number is in `lib/config.mjs`; those marked ASSUMED are not confirmed yet.
 - **Setup on Vercel:** connect the Upstash Redis database to the project (`KV_REST_API_URL`, `KV_REST_API_TOKEN`; it may be shared, all keys start with `weekend:`), and set `OWNER_CODE` (12 characters or more; typed once on each device) and `CRON_SECRET` (16 or more; Vercel sends it with the scheduled calls). Without them the page works as before and only the notifications say that they are not set up.
 
 ## Limits
+- The early hint is rougher. ECMWF shows too much sun over fog, so its sun is limited to the share of the sky without low cloud.
 - Thunderstorms (storm energy with rain) and flat light (no sun under thick mid-level cloud) are estimates; the models give neither.
 - The page never says whether a ski tour is safe. It links to the SLF bulletin.
 - Lift opening is not checked, nor are free pitches at campsites.

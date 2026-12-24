@@ -19,6 +19,7 @@ Phases 1 (three bases) and 2 (campsites) of 3. Still to come: 3, a Wednesday not
 Every number is in `lib/config.mjs`; those marked ASSUMED are not confirmed yet.
 
 ## Limits
+- The early hint is rougher. ECMWF shows too much sun over fog, so its sun is limited to the share of the sky without low cloud.
 - Thunderstorms (storm energy with rain) and flat light (no sun under thick mid-level cloud) are estimates; the models give neither.
 - The page never says whether a ski tour is safe. It links to the SLF bulletin.
 - Lift opening is not checked, nor are free pitches at campsites.

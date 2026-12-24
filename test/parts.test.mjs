@@ -40,3 +40,11 @@ test('the config adds up', () => {
   assert.deepEqual(Object.values(WEIGHTS).flatMap((w) => w.months).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   for (const [from, to] of Object.values(DAYLIGHT)) assert.ok(to - from > RULES_OUT.mountainGustHours);
 });
+
+test('the long-range model does not get sun under low cloud; the detailed one is left as it is', () => {
+  const of = (id, low) => hoursOf({ time: ['2026-12-26T12:00', '2026-12-26T13:00'], [`sunshine_duration_${id}`]: [0, 3600], [`cloud_cover_low_${id}`]: [low, 0] }, id).get('2026-12-26T12').sun;
+  assert.ok(Math.abs(of('ecmwf_ifs', 94) - 0.06) < 1e-9);
+  assert.equal(of('ecmwf_ifs', 0), 1);
+  assert.equal(of('ecmwf_ifs', null), null); // not known, so not guessed
+  assert.equal(of('meteoswiss_icon_ch2', 94), 1);
+});

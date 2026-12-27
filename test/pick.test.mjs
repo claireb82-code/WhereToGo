@@ -59,6 +59,35 @@ test('one day above 32°C rules out only that day', () => {
   assert.ok(m.days[1].score > 80 && m.score > 60);
 });
 
+test('the same weather everywhere: Rümlang wins, also when only one of the two days is good (Claire, 27 Dec 2026)', () => {
+  for (const sat of [JAN, APR, JUL, OCT]) for (const bad of [{ precip: 0.6, sun: 0.05 }, { precip: 0.15, sun: 0.3 }, { sun: 0.15 }]) for (const badDay of [sat, addDays(sat, 1)]) {
+    const temp = sat === JAN ? 6 : sat === JUL ? 24 : 15;
+    const r = run(sat, { all: (d) => ({ temp, ...(d === badDay ? bad : { sun: 0.9 }) }) });
+    assert.equal(r.pick.id, 'rumlang', `${sat} ${JSON.stringify(bad)} ${badDay}`);
+  }
+});
+
+test('one great powder day still beats two average days in Rümlang', () => {
+  const r = run(JAN, { all: { sun: 0.3 }, parsenn: (d, h) => ({ ...powder()(d, h), ...(d > JAN ? { gust: 70 } : {}) }), madrisa: { ...cold, gust: 70 } });
+  assert.equal(r.pick.id, 'klosters');
+});
+
+test('snowboarding needs 40 cm on the ground, on at least one mountain', () => {
+  const at = (p, m) => place(run(JAN, { all: SUNNY, parsenn: { ...cold, depth: p }, madrisa: { ...cold, depth: m } }), 'klosters');
+  assert.match(at(0, 0.39).ruled_out, /only 0 cm of snow on the ground on Parsenn/);
+  assert.equal(at(0, 0.39).score, 0);
+  const one = at(0.1, 0.4);
+  assert.equal(one.days[0].where, 'Madrisa');
+  assert.ok(one.days[0].hurt.some((x) => /only 10 cm/.test(x)));
+  assert.equal(at(null, null).score, null); // not known, so not guessed
+  assert.deepEqual(at(null, null).days[0].missing, ['snow depth']);
+});
+
+test('the answer says until when it counts as fresh', () => {
+  const r = run(JAN, {});
+  assert.equal(Date.parse(r.fresh_until) - Date.parse(r.fetched_at), 3600e3);
+});
+
 // ---- the other rules ---------------------------------------------------------------------------------------------------------
 test('rain at riding altitude and flat light rule out snowboarding, light snow does not', () => {
   const day = (w) => place(run(JAN, { parsenn: { ...cold, ...w }, madrisa: { ...cold, ...w } }), 'klosters');

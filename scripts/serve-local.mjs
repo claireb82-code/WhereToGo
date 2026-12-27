@@ -19,8 +19,8 @@ const samples = {
   wet: [JUL, { all: { ...WET, temp: 17 } }],
   camp: [JAN, { all: { ...WET, temp: 3 } }],
   campfail: [JUL, { all: { ...WET, temp: 17 } }],
-  gap: [JAN, { minusio: { sun: null } }],
-  early: [JAN, { all: SUNNY }, { model: 'early' }],
+  gap: [JAN, { parsenn: { temp: -4, depth: 0.8 }, madrisa: { temp: -4, depth: 0.8 }, minusio: { sun: null } }],
+  early: [JAN, { all: SUNNY, parsenn: { temp: -4, depth: 0.8 }, madrisa: { temp: -4, depth: 0.8 } }, { model: 'early' }],
 };
 const types = { html: 'text/html', css: 'text/css', mjs: 'text/javascript' };
 

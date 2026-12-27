@@ -10,8 +10,8 @@ Phases 1 (three bases) and 2 (campsites) of 3. Still to come: 3, a Wednesday not
 - **Weather:** Open-Meteo, one request for five points: Klosters village, Parsenn, Madrisa, Minusio, Rümlang. MeteoSwiss ICON-CH2 when it covers the whole weekend (usually from late Tuesday), otherwise ECMWF IFS, labelled "early hint". One model is used for all places.
 - **Which weekend:** the coming one; on a Saturday this one, on a Sunday the next.
 - **Day score (0-100):** the place's best activity that day, in daylight hours. Snowboarding and touring use KlostersSnow's ride-day score (version 6). Everything else adds up sun, dryness, temperature and wind: sun first from November to March, dry first from April to October.
-- **Ruled out:** a high above 32°C (that day only); rain for most of both days; and on the mountain, gusts above 50 km/h in three or more hours, rain, or flat light all day. Parsenn and Madrisa are judged apart, and one good one is enough.
-- **Weekend score:** Klosters and Minusio 85% better day and 15% worse day, Rümlang the average.
+- **Ruled out:** a high above 32°C (that day only); rain for most of both days; and on the mountain, gusts above 50 km/h in three or more hours, rain, flat light all day, or (for snowboarding and touring in winter) less than 40 cm of snow on the ground. Parsenn and Madrisa are judged apart, and one good one is enough.
+- **Weekend score:** 85% better day and 15% worse day, for all three alike, so equal weather never earns a drive.
 - **The pick:** Rümlang, unless Minusio beats it by 10 points or Klosters by 5. When a place scores higher but loses on this, the page says so. All three below 50 means no base looks good, and only then are campsites compared.
 - **Campsites:** only those on the list (`lib/campsites.mjs`) whose own website confirms dogs and opening for that weekend, checked within the last year. They need two decent days (50 or more each). Ruled out: gusts above 50 km/h for three hours by day or night, possible thunderstorms, a night below -15°C, or rain for most of a day. Each hour of driving costs 3 points. If none qualifies, the page says so and keeps the best base.
 - **Missing data:** a place without a complete forecast is not scored, and the page says so.
@@ -25,7 +25,7 @@ Every number is in `lib/config.mjs`; those marked ASSUMED are not confirmed yet.
 - Lift opening is not checked, nor are free pitches at campsites.
 - Drive times were calculated once with OSRM: no traffic, no allowance for a camper van.
 - Whether a campsite has scooters or golf carts is not known for any of them yet; a golf course close by is mentioned.
-- Open-Meteo's free quota is counted per address, and Vercel's addresses are shared, so it can run out. Answers are cached for an hour (then up to three more while a new one is fetched), and the page keeps the last forecast it got on that device.
+- Open-Meteo's free quota is counted per address, and Vercel's addresses are shared, so it can run out. Answers are cached for an hour (then up to three more while a new one is fetched), and the page keeps the last forecast it got on that device. A page left open looks for a new one when you come back to it after an hour.
 
 ## Files
 `lib/openmeteo.mjs` (weather) → `lib/day.mjs` (numbers of a day) → `lib/score.mjs` (day scores) → `lib/pick.mjs` (weekend, pick, reason) → `lib/camp.mjs` (campsites, when needed) → `api/pick.js` → `public/` (the page, no build step).

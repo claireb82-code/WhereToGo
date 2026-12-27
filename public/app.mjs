@@ -95,7 +95,13 @@ function kept() {
   try { const r = JSON.parse(localStorage.getItem(KEEP)); return r && Date.parse(`${r.weekend[1]}T20:00Z`) > Date.now() ? r : null; } catch { return null; }
 }
 
+let shown = null, busy = false; // the answer on the screen; whether one is being fetched
 async function load() {
+  if (busy) return;
+  busy = true;
+  try { await fetchAndDraw(); } finally { busy = false; }
+}
+async function fetchAndDraw() {
   let r;
   try {
     const res = await fetch('/api/pick', { signal: AbortSignal.timeout(60000) });
@@ -104,11 +110,17 @@ async function load() {
   } catch (e) {
     const text = /daily/i.test(e.message) ? 'The free weather service has reached its limit for today.' : 'The weather service did not answer.';
     const old = kept();
+    shown = old;
     if (old) return draw(old, text);
     app.replaceChildren(el('h1', '', 'No forecast'), el('p', 'reason', `${text} There is no earlier forecast on this device to show.`), again());
     return;
   }
+  shown = r;
   draw(r);
   try { if (r.pick) localStorage.setItem(KEEP, JSON.stringify(r)); } catch { /* private window: nothing kept */ }
 }
+// An app left open on the Home Screen is not loaded again when it is opened, so look for a new forecast then.
+const back = () => { if (document.visibilityState === 'visible' && !(Date.parse(shown?.fresh_until) > Date.now())) load(); };
+document.addEventListener('visibilitychange', back);
+addEventListener('pageshow', (e) => { if (e.persisted) back(); });
 load();

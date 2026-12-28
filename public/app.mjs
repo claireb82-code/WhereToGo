@@ -10,10 +10,8 @@ const dates = ([a, b]) => {
 const cap = (s) => s && s[0].toUpperCase() + s.slice(1);
 const activity = (d) => (d.score == null ? 'Not scored' : d.ruled_out ? 'Ruled out' : cap(d.activity) + (['snowboarding', 'ski touring'].includes(d.activity) ? `, ${d.where}` : ''));
 
-function weather(d) {
-  const w = d.weather;
-  return [w.high_c != null && `${Math.round(w.high_c)}°C`, w.sun_pct != null && `${w.sun_pct}%\u00a0sun`, w.precip_mm != null && `${w.precip_mm}\u00a0mm`, w.gust_kmh != null && `gusts\u00a0${Math.round(w.gust_kmh)}\u00a0km/h`].filter(Boolean).join(', ');
-}
+// a short fact never breaks over two lines
+const facts = (a) => (a || []).map((x) => (x.length < 24 ? x.replaceAll(' ', '\u00a0') : x)).join(', ');
 
 function place(p) {
   const bar = el('i'); bar.style.width = `${p.score ?? 0}%`;
@@ -23,11 +21,9 @@ function place(p) {
     p.ruled_out && el('p', 'out', `Ruled out: ${p.ruled_out}`),
     ...p.days.map((d) => el('div', 'day', el('b', '', d.day.slice(0, 3)),
       el('div', '', el('div', '', activity(d)),
-        d.ruled_out && !p.ruled_out && el('p', '', el('span', '', 'Why: '), d.ruled_out),
-        d.missing.length > 0 && el('p', '', el('span', '', 'Missing: '), d.missing.join(', ')),
-        d.helped.length > 0 && el('p', '', el('span', '', 'Helped: '), d.helped.join(', ')),
-        d.hurt.length > 0 && el('p', '', el('span', '', 'Hurt: '), d.hurt.join(', ')),
-        weather(d) && el('p', '', weather(d))),
+        d.ruled_out && !p.ruled_out && el('p', '', cap(d.ruled_out)),
+        d.missing.length > 0 && el('p', '', `Missing: ${d.missing.join(', ')}`),
+        d.details?.length > 0 && el('p', '', facts(d.details))),
       el('span', `n ${d.band}`, d.score == null ? '–' : String(d.score)))),
     p.ember_warm_c != null && el('p', 'quiet', `Warm for Ember: up to ${p.ember_warm_c}°C`));
 }
@@ -74,7 +70,7 @@ function draw(r, problem) {
     r.early_hint && r.pick && notice('Early hint.', 'This comes from a coarser long-range forecast, because the detailed Swiss one does not cover the whole weekend. It usually does from late Tuesday.'),
     ...r.gaps.map((g) => el('p', 'notice', g)),
     picked && el('h2', '', `What to do ${camp ? 'at' : 'in'} ${picked.name}`),
-    picked && el('div', 'plan', ...picked.days.map((d) => el('div', '', el('span', 'quiet', d.day), el('b', '', d.ruled_out || picked.ruled_out ? 'Nothing outdoors' : cap(d.activity)), el('span', 'quiet', weather(d))))),
+    picked && el('div', 'plan', ...picked.days.map((d) => el('div', '', el('span', 'quiet', d.day), el('b', '', d.ruled_out || picked.ruled_out ? 'Nothing outdoors' : cap(d.activity)), el('span', 'quiet', facts(d.summary))))),
     camp && campsite(camp),
     camp && r.campsites.others.length > 0 && el('p', 'quiet others', 'Next best: ', ...r.campsites.others.flatMap((o, i) => [i ? ', ' : '', link(o.website, o.name), ` (${o.score}, ${drive(o.drive_min)})`]), '.'),
     r.campsites && !camp && notice('Campsites.', campsiteText(r.campsites)),

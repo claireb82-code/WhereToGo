@@ -45,7 +45,6 @@ h1.long { font-size: 34px; line-height: 40px; }
 .day > b { font-weight: 600; }
 .day .n { font-variant-numeric: tabular-nums; font-weight: 600; }
 .day p { color: var(--sec); font-size: 14px; line-height: 20px; }
-.day p span { color: var(--fg); }
 .foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
 .foot p + p { margin-top: 8px; }
 button { min-height: 44px; margin-top: 16px; padding: 0 20px; border: 0; border-radius: 22px; background: var(--fg); color: var(--bg); font: inherit; font-weight: 600; cursor: pointer; }

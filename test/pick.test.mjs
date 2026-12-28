@@ -167,3 +167,12 @@ test('an ideal powder Saturday in Klosters beats two sunny days in Minusio, even
 test('no drive note when the pick has the highest score', () => {
   assert.equal(run(JAN, { all: GREY, parsenn: cold, madrisa: cold, minusio: { ...SUNNY, temp: 9 } }).drive_note, null);
 });
+
+test('each day says its facts once, in plain words', () => {
+  const r = run(JAN, { all: GREY, parsenn: powder({ gust: 70 }), madrisa: powder(), minusio: { ...SUNNY, temp: 9 }, rumlang: { sun: 0.4, temp: 2 } });
+  assert.deepEqual(place(r, 'minusio').days[0].details, ['9°C', '90% sun', 'dry', 'gusts 18 km/h', '7°C warmer than Rümlang']);
+  assert.deepEqual(place(r, 'klosters').days[0].details, ['-4°C', '90% sun', 'dry', 'gusts 18 km/h', '14 cm fresh snow', 'gusts of 70 km/h on Parsenn']);
+  assert.deepEqual(place(run(JUL, { all: { ...WET, temp: 18 } }), 'rumlang').days[0].summary, ['18°C', '0% sun', '18 mm of rain', 'gusts 18 km/h']);
+  const gap = place(run(JAN, { minusio: { sun: null } }), 'minusio').days[0];
+  assert.deepEqual([gap.details, gap.missing], [['5°C', 'dry', 'gusts 18 km/h'], ['sunshine']]);
+});

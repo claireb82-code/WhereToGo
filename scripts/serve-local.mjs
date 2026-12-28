@@ -15,7 +15,7 @@ const dry = { ...SUNNY, precip: 0, temp: 1, depth: 0.6 };
 const sunnyCamps = { 'tcs-flims': dry, 'st-cassian': dry, arosa: { ...dry, temp: -3 }, 'tcs-lugano-muzzano': { ...dry, temp: 9, depth: 0, sun: 0.6 } };
 const samples = {
   powder: [JAN, { all: SUNNY, parsenn: (d, h) => ({ ...snow(d, h), gust: 65 }), madrisa: snow, minusio: { temp: 9 }, rumlang: GREY }],
-  minusio: [JAN, { all: GREY, parsenn: { temp: -4, depth: 0.8 }, madrisa: { temp: -4, depth: 0.8 }, minusio: { ...SUNNY, temp: 9 } }],
+  minusio: [JAN, { all: GREY, parsenn: { temp: -4, depth: 0.8 }, madrisa: { temp: -4, depth: 0.8 }, minusio: { ...SUNNY, temp: 9 }, rumlang: { ...GREY, temp: 3 } }],
   summer: [JUL, { all: { ...SUNNY, temp: 28 }, klosters: { temp: 21 }, minusio: (d) => ({ temp: d === JUL ? 34 : 29 }) }],
   wet: [JUL, { all: { ...WET, temp: 17 } }],
   camp: [JAN, { all: { ...WET, temp: 3 } }],

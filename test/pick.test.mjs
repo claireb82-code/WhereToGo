@@ -170,9 +170,12 @@ test('no drive note when the pick has the highest score', () => {
 
 test('each day says its facts once, in plain words', () => {
   const r = run(JAN, { all: GREY, parsenn: powder({ gust: 70 }), madrisa: powder(), minusio: { ...SUNNY, temp: 9 }, rumlang: { sun: 0.4, temp: 2 } });
-  assert.deepEqual(place(r, 'minusio').days[0].details, ['9°C', '90% sun', 'dry', 'gusts 18 km/h', '7°C warmer than Rümlang']);
+  assert.deepEqual(place(r, 'minusio').days[0].details, ['9°C', '7°C warmer than Rümlang', '90% sun', 'dry', 'gusts 18 km/h']);
+  const south = (m, z) => place(run(JAN, { all: GREY, minusio: { ...SUNNY, temp: m }, rumlang: { temp: z } }), 'minusio').days[0].details;
+  assert.deepEqual(south(9, 3), ['9°C', '6°C warmer than Rümlang', '90% sun', 'dry', 'gusts 18 km/h', 'grey north of the Alps']); // both, not one or the other
+  assert.deepEqual([south(4, 6)[1], south(5, 5)[1], south(5, null)[1]], ['2°C colder than Rümlang', 'as warm as Rümlang', '90% sun']);
   assert.deepEqual(place(r, 'klosters').days[0].details, ['-4°C', '90% sun', 'dry', 'gusts 18 km/h', '14 cm fresh snow', 'gusts of 70 km/h on Parsenn']);
   assert.deepEqual(place(run(JUL, { all: { ...WET, temp: 18 } }), 'rumlang').days[0].summary, ['18°C', '0% sun', '18 mm of rain', 'gusts 18 km/h']);
   const gap = place(run(JAN, { minusio: { sun: null } }), 'minusio').days[0];
-  assert.deepEqual([gap.details, gap.missing], [['5°C', 'dry', 'gusts 18 km/h'], ['sunshine']]);
+  assert.deepEqual([gap.details, gap.missing], [['5°C', 'as warm as Rümlang', 'dry', 'gusts 18 km/h'], ['sunshine']]);
 });

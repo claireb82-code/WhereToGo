@@ -11,7 +11,7 @@ const cap = (s) => s && s[0].toUpperCase() + s.slice(1);
 const activity = (d) => (d.score == null ? 'Not scored' : d.ruled_out ? 'Ruled out' : cap(d.activity) + (['snowboarding', 'ski touring'].includes(d.activity) ? `, ${d.where}` : ''));
 
 // a short fact never breaks over two lines
-const facts = (a) => (a || []).map((x) => (x.length < 24 ? x.replaceAll(' ', '\u00a0') : x)).join(', ');
+const facts = (a) => (a || []).map((x) => (x.length < 26 ? x.replaceAll(' ', '\u00a0') : x)).join(', ');
 
 function place(p) {
   const bar = el('i'); bar.style.width = `${p.score ?? 0}%`;
